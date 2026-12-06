@@ -12,6 +12,9 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { WcfProvider } from "@/components/wcf/provider";
+import { Toaster } from "sonner";
+import { initializePwa } from "@/lib/wcf/pwa";
 
 function NotFoundComponent() {
   return (
@@ -81,14 +84,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "WCF KNUST · Fellowship workspace" },
+      { name: "description", content: "WCF KNUST membership, attendance and fellowship care." },
+      { name: "author", content: "WCF KNUST" },
+      { property: "og:title", content: "WCF KNUST · Fellowship workspace" },
+      { property: "og:description", content: "Stay connected to every member of WCF KNUST." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
@@ -96,6 +98,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "apple-touch-icon", href: "/wcf-icon-192.png" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700;750&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -120,11 +128,17 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useEffect(() => {
+    void initializePwa();
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <WcfProvider>
+        <Outlet />
+      </WcfProvider>
+      <Toaster position="bottom-right" />
     </QueryClientProvider>
   );
 }

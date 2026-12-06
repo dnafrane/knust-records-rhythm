@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796515757160,
+      "tag": "0000_wcf_core",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796516080628,
+      "tag": "0001_wcf_reminders_and_profile_security",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796516194268,
+      "tag": "0002_atomic_attendance_sync",
+      "breakpoints": true
+    }
+  ]
+}
